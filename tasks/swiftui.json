@@ -1,0 +1,362 @@
+[
+ {
+  "id": "ui56",
+  "level": "hard",
+  "prompt": "Define a struct called CoordinateSpaceView that implements a SwiftUI view for complex gesture (magnificationgesture with state). The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CoordinateSpaceView: View {\n    var body: some View {\n        // Implementation for complex gesture (magnificationgesture with state)\n        Text(\"Implementation for Complex gesture (MagnificationGesture with state)\")\n    }\n}"
+ },
+ {
+  "id": "ui33",
+  "level": "medium",
+  "prompt": "Define a struct called RefreshableDataView that implements a SwiftUI view for sheet with complex view hierarchy. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct RefreshableDataView: View {\n    var body: some View {\n        // Implementation for sheet with complex view hierarchy\n        Text(\"Implementation for Sheet with complex view hierarchy\")\n    }\n}"
+ },
+ {
+  "id": "ui58",
+  "level": "hard",
+  "prompt": "Define a struct called InteractiveCanvasView that implements a SwiftUI view for complex @observable macro with derived values. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct InteractiveCanvasView: View {\n    var body: some View {\n        // Implementation for complex @observable macro with derived values\n        Text(\"Implementation for Complex @Observable macro with derived values\")\n    }\n}"
+ },
+ {
+  "id": "ui54",
+  "level": "hard",
+  "prompt": "Define a struct called ComplexAlertView that implements a SwiftUI view for complex preferencekey with animations and state. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ComplexAlertView: View {\n    var body: some View {\n        // Implementation for complex preferencekey with animations and state\n        Text(\"Implementation for Complex PreferenceKey with animations and state\")\n    }\n}"
+ },
+ {
+  "id": "ui15",
+  "level": "easy",
+  "prompt": "Define a struct called ConditionalViewBuilder that implements a SwiftUI view for basic canvas for drawing shapes. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ConditionalViewBuilder: View {\n    var body: some View {\n        // Implementation for basic canvas for drawing shapes\n        Text(\"Implementation for Basic Canvas for drawing shapes\")\n    }\n}"
+ },
+ {
+  "id": "ui51",
+  "level": "hard",
+  "prompt": "Define a struct called CustomContainerEffectView that implements a SwiftUI view for list with complex sections and dynamic filtering. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CustomContainerEffectView: View {\n    var body: some View {\n        // Implementation for list with complex sections and dynamic filtering\n        Text(\"Implementation for List with complex sections and dynamic filtering\")\n    }\n}"
+ },
+ {
+  "id": "ui32",
+  "level": "medium",
+  "prompt": "Define a struct called ComplexSheetView that implements a SwiftUI view for list with dynamic rows and swipe actions. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ComplexSheetView: View {\n    var body: some View {\n        // Implementation for list with dynamic rows and swipe actions\n        Text(\"Implementation for List with dynamic rows and swipe actions\")\n    }\n}"
+ },
+ {
+  "id": "ui25",
+  "level": "medium",
+  "prompt": "Define a struct called DynamicTabView that implements a SwiftUI view for confirmationdialog with dynamic content. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct DynamicTabView: View {\n    var body: some View {\n        // Implementation for confirmationdialog with dynamic content\n        Text(\"Implementation for confirmationDialog with dynamic content\")\n    }\n}"
+ },
+ {
+  "id": "ui09",
+  "level": "easy",
+  "prompt": "Define a struct called SimpleDialogView that implements a SwiftUI view for basic navigationstack with static links. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct SimpleDialogView: View {\n    var body: some View {\n        // Implementation for basic navigationstack with static links\n        Text(\"Implementation for Basic NavigationStack with static links\")\n    }\n}"
+ },
+ {
+  "id": "ui08",
+  "level": "easy",
+  "prompt": "Define a struct called EnvironmentValueView that implements a SwiftUI view for simple geometryreader for screen size. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct EnvironmentValueView: View {\n    var body: some View {\n        // Implementation for simple geometryreader for screen size\n        Text(\"Implementation for Simple GeometryReader for screen size\")\n    }\n}"
+ },
+ {
+  "id": "ui24",
+  "level": "easy",
+  "prompt": "Define a struct called AccessibleLabelView that implements a SwiftUI view for simple custom viewmodifier for text styling. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AccessibleLabelView: View {\n    var body: some View {\n        // Implementation for simple custom viewmodifier for text styling\n        Text(\"Implementation for Simple custom ViewModifier for text styling\")\n    }\n}"
+ },
+ {
+  "id": "ui21",
+  "level": "easy",
+  "prompt": "Define a struct called StaticListView that implements a SwiftUI view for basic canvas for drawing shapes. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct StaticListView: View {\n    var body: some View {\n        // Implementation for basic canvas for drawing shapes\n        Text(\"Implementation for Basic Canvas for drawing shapes\")\n    }\n}"
+ },
+ {
+  "id": "ui38",
+  "level": "medium",
+  "prompt": "Define a struct called NestedScrollView that implements a SwiftUI view for advanced matchedgeometryeffect with transitions. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct NestedScrollView: View {\n    var body: some View {\n        // Implementation for advanced matchedgeometryeffect with transitions\n        Text(\"Implementation for Advanced matchedGeometryEffect with transitions\")\n    }\n}"
+ },
+ {
+  "id": "ui53",
+  "level": "hard",
+  "prompt": "Define a struct called KeyframeAnimationView that implements a SwiftUI view for advanced accessibility with custom rotors. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct KeyframeAnimationView: View {\n    var body: some View {\n        // Implementation for advanced accessibility with custom rotors\n        Text(\"Implementation for Advanced accessibility with custom rotors\")\n    }\n}"
+ },
+ {
+  "id": "ui14",
+  "level": "easy",
+  "prompt": "Define a struct called SimpleTabView that implements a SwiftUI view for basic @environment value access. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct SimpleTabView: View {\n    var body: some View {\n        // Implementation for basic @environment value access\n        Text(\"Implementation for Basic @Environment value access\")\n    }\n}"
+ },
+ {
+  "id": "ui17",
+  "level": "easy",
+  "prompt": "Define a struct called ScrollOffsetView that implements a SwiftUI view for basic animation with .animation modifier. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ScrollOffsetView: View {\n    var body: some View {\n        // Implementation for basic animation with .animation modifier\n        Text(\"Implementation for Basic animation with .animation modifier\")\n    }\n}"
+ },
+ {
+  "id": "ui16",
+  "level": "easy",
+  "prompt": "Define a struct called BasicNavigationView that implements a SwiftUI view for simple alert presentation. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct BasicNavigationView: View {\n    var body: some View {\n        // Implementation for simple alert presentation\n        Text(\"Implementation for Simple alert presentation\")\n    }\n}"
+ },
+ {
+  "id": "ui27",
+  "level": "medium",
+  "prompt": "Define a struct called RefreshableDataView that implements a SwiftUI view for sheet with complex view hierarchy. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct RefreshableDataView: View {\n    var body: some View {\n        // Implementation for sheet with complex view hierarchy\n        Text(\"Implementation for Sheet with complex view hierarchy\")\n    }\n}"
+ },
+ {
+  "id": "ui11",
+  "level": "easy",
+  "prompt": "Define a struct called SimpleTabView that implements a SwiftUI view for simple @binding parent-child communication. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct SimpleTabView: View {\n    var body: some View {\n        // Implementation for simple @binding parent-child communication\n        Text(\"Implementation for Simple @Binding parent-child communication\")\n    }\n}"
+ },
+ {
+  "id": "ui29",
+  "level": "medium",
+  "prompt": "Define a struct called ErrorHandlingLoaderView that implements a SwiftUI view for alert with dynamic buttons. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ErrorHandlingLoaderView: View {\n    var body: some View {\n        // Implementation for alert with dynamic buttons\n        Text(\"Implementation for Alert with dynamic buttons\")\n    }\n}"
+ },
+ {
+  "id": "ui37",
+  "level": "medium",
+  "prompt": "Define a struct called EnvironmentObjectView that implements a SwiftUI view for custom @environmentobject with observable data. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct EnvironmentObjectView: View {\n    var body: some View {\n        // Implementation for custom @environmentobject with observable data\n        Text(\"Implementation for Custom @EnvironmentObject with observable data\")\n    }\n}"
+ },
+ {
+  "id": "ui44",
+  "level": "medium",
+  "prompt": "Define a struct called ErrorHandlingLoaderView that implements a SwiftUI view for complex gesture (draggesture with state). The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ErrorHandlingLoaderView: View {\n    var body: some View {\n        // Implementation for complex gesture (draggesture with state)\n        Text(\"Implementation for Complex gesture (DragGesture with state)\")\n    }\n}"
+ },
+ {
+  "id": "ui03",
+  "level": "easy",
+  "prompt": "Define a struct called TapGestureView that implements a SwiftUI view for basic scrollview with vstack. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct TapGestureView: View {\n    var body: some View {\n        // Implementation for basic scrollview with vstack\n        Text(\"Implementation for Basic ScrollView with VStack\")\n    }\n}"
+ },
+ {
+  "id": "ui18",
+  "level": "easy",
+  "prompt": "Define a struct called SimpleCanvasView that implements a SwiftUI view for basic canvas for drawing shapes. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct SimpleCanvasView: View {\n    var body: some View {\n        // Implementation for basic canvas for drawing shapes\n        Text(\"Implementation for Basic Canvas for drawing shapes\")\n    }\n}"
+ },
+ {
+  "id": "ui42",
+  "level": "medium",
+  "prompt": "Define a struct called NestedPreferenceView that implements a SwiftUI view for tabview with dynamic tabs. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct NestedPreferenceView: View {\n    var body: some View {\n        // Implementation for tabview with dynamic tabs\n        Text(\"Implementation for TabView with dynamic tabs\")\n    }\n}"
+ },
+ {
+  "id": "ui01",
+  "level": "easy",
+  "prompt": "Define a struct called ConditionalViewBuilder that implements a SwiftUI view for basic @environment value access. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ConditionalViewBuilder: View {\n    var body: some View {\n        // Implementation for basic @environment value access\n        Text(\"Implementation for Basic @Environment value access\")\n    }\n}"
+ },
+ {
+  "id": "ui46",
+  "level": "medium",
+  "prompt": "Define a struct called DragGestureView that implements a SwiftUI view for navigationstack with programmatic navigation. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct DragGestureView: View {\n    var body: some View {\n        // Implementation for navigationstack with programmatic navigation\n        Text(\"Implementation for NavigationStack with programmatic navigation\")\n    }\n}"
+ },
+ {
+  "id": "ui28",
+  "level": "medium",
+  "prompt": "Define a struct called DynamicTabView that implements a SwiftUI view for lazyvgrid with adaptive columns. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct DynamicTabView: View {\n    var body: some View {\n        // Implementation for lazyvgrid with adaptive columns\n        Text(\"Implementation for LazyVGrid with adaptive columns\")\n    }\n}"
+ },
+ {
+  "id": "ui41",
+  "level": "medium",
+  "prompt": "Define a struct called ProgrammaticNavigationView that implements a SwiftUI view for confirmationdialog with dynamic content. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ProgrammaticNavigationView: View {\n    var body: some View {\n        // Implementation for confirmationdialog with dynamic content\n        Text(\"Implementation for confirmationDialog with dynamic content\")\n    }\n}"
+ },
+ {
+  "id": "ui48",
+  "level": "medium",
+  "prompt": "Define a struct called ErrorHandlingLoaderView that implements a SwiftUI view for lazyvgrid with adaptive columns. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ErrorHandlingLoaderView: View {\n    var body: some View {\n        // Implementation for lazyvgrid with adaptive columns\n        Text(\"Implementation for LazyVGrid with adaptive columns\")\n    }\n}"
+ },
+ {
+  "id": "ui05",
+  "level": "easy",
+  "prompt": "Define a struct called SimpleFormView that implements a SwiftUI view for simple custom viewmodifier for text styling. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct SimpleFormView: View {\n    var body: some View {\n        // Implementation for simple custom viewmodifier for text styling\n        Text(\"Implementation for Simple custom ViewModifier for text styling\")\n    }\n}"
+ },
+ {
+  "id": "ui49",
+  "level": "hard",
+  "prompt": "Define a struct called ComplexDialogView that implements a SwiftUI view for complex @environment with custom values and modifiers. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ComplexDialogView: View {\n    var body: some View {\n        // Implementation for complex @environment with custom values and modifiers\n        Text(\"Implementation for Complex @Environment with custom values and modifiers\")\n    }\n}"
+ },
+ {
+  "id": "ui59",
+  "level": "hard",
+  "prompt": "Define a struct called DeepLinkNavigationView that implements a SwiftUI view for complex preferencekey with animations and state. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct DeepLinkNavigationView: View {\n    var body: some View {\n        // Implementation for complex preferencekey with animations and state\n        Text(\"Implementation for Complex PreferenceKey with animations and state\")\n    }\n}"
+ },
+ {
+  "id": "ui50",
+  "level": "hard",
+  "prompt": "Define a struct called CustomContainerEffectView that implements a SwiftUI view for advanced viewbuilder with complex state management. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CustomContainerEffectView: View {\n    var body: some View {\n        // Implementation for advanced viewbuilder with complex state management\n        Text(\"Implementation for Advanced ViewBuilder with complex state management\")\n    }\n}"
+ },
+ {
+  "id": "ui55",
+  "level": "hard",
+  "prompt": "Define a struct called ComplexDialogView that implements a SwiftUI view for complex async data loading with pagination. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ComplexDialogView: View {\n    var body: some View {\n        // Implementation for complex async data loading with pagination\n        Text(\"Implementation for Complex async data loading with pagination\")\n    }\n}"
+ },
+ {
+  "id": "ui02",
+  "level": "easy",
+  "prompt": "Define a struct called AsyncImageView that implements a SwiftUI view for basic accessibility labels. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AsyncImageView: View {\n    var body: some View {\n        // Implementation for basic accessibility labels\n        Text(\"Implementation for Basic accessibility labels\")\n    }\n}"
+ },
+ {
+  "id": "ui40",
+  "level": "medium",
+  "prompt": "Define a struct called AdaptiveGridView that implements a SwiftUI view for custom shape with parameters (e.g., piechart). The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AdaptiveGridView: View {\n    var body: some View {\n        // Implementation for custom shape with parameters (e.g., piechart)\n        Text(\"Implementation for Custom Shape with parameters (e.g., PieChart)\")\n    }\n}"
+ },
+ {
+  "id": "ui06",
+  "level": "easy",
+  "prompt": "Define a struct called AsyncImageView that implements a SwiftUI view for basic .task modifier with mock data. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AsyncImageView: View {\n    var body: some View {\n        // Implementation for basic .task modifier with mock data\n        Text(\"Implementation for Basic .task modifier with mock data\")\n    }\n}"
+ },
+ {
+  "id": "ui47",
+  "level": "medium",
+  "prompt": "Define a struct called EnvironmentObjectView that implements a SwiftUI view for custom animation with explicit values. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct EnvironmentObjectView: View {\n    var body: some View {\n        // Implementation for custom animation with explicit values\n        Text(\"Implementation for Custom animation with explicit values\")\n    }\n}"
+ },
+ {
+  "id": "ui45",
+  "level": "medium",
+  "prompt": "Define a struct called AdaptiveGridView that implements a SwiftUI view for scrollview with nested lazyvstack. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AdaptiveGridView: View {\n    var body: some View {\n        // Implementation for scrollview with nested lazyvstack\n        Text(\"Implementation for ScrollView with nested LazyVStack\")\n    }\n}"
+ },
+ {
+  "id": "ui34",
+  "level": "medium",
+  "prompt": "Define a struct called DynamicAlertView that implements a SwiftUI view for custom animation with explicit values. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct DynamicAlertView: View {\n    var body: some View {\n        // Implementation for custom animation with explicit values\n        Text(\"Implementation for Custom animation with explicit values\")\n    }\n}"
+ },
+ {
+  "id": "ui36",
+  "level": "medium",
+  "prompt": "Define a struct called ExplicitAnimationView that implements a SwiftUI view for lazyvgrid with adaptive columns. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ExplicitAnimationView: View {\n    var body: some View {\n        // Implementation for lazyvgrid with adaptive columns\n        Text(\"Implementation for LazyVGrid with adaptive columns\")\n    }\n}"
+ },
+ {
+  "id": "ui57",
+  "level": "hard",
+  "prompt": "Define a struct called AnimatedPreferenceView that implements a SwiftUI view for advanced matchedgeometryeffect with custom containers. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AnimatedPreferenceView: View {\n    var body: some View {\n        // Implementation for advanced matchedgeometryeffect with custom containers\n        Text(\"Implementation for Advanced matchedGeometryEffect with custom containers\")\n    }\n}"
+ },
+ {
+  "id": "ui10",
+  "level": "easy",
+  "prompt": "Define a struct called SharedElementView that implements a SwiftUI view for basic sheet presentation. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct SharedElementView: View {\n    var body: some View {\n        // Implementation for basic sheet presentation\n        Text(\"Implementation for Basic sheet presentation\")\n    }\n}"
+ },
+ {
+  "id": "ui35",
+  "level": "medium",
+  "prompt": "Define a struct called AdvancedViewBuilder that implements a SwiftUI view for custom path with curves and arcs. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AdvancedViewBuilder: View {\n    var body: some View {\n        // Implementation for custom path with curves and arcs\n        Text(\"Implementation for Custom Path with curves and arcs\")\n    }\n}"
+ },
+ {
+  "id": "ui12",
+  "level": "easy",
+  "prompt": "Define a struct called CounterView that implements a SwiftUI view for list with static rows. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CounterView: View {\n    var body: some View {\n        // Implementation for list with static rows\n        Text(\"Implementation for List with static rows\")\n    }\n}"
+ },
+ {
+  "id": "ui52",
+  "level": "hard",
+  "prompt": "Define a struct called AnimatedClockView that implements a SwiftUI view for canvas with interactive drawing and animations. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct AnimatedClockView: View {\n    var body: some View {\n        // Implementation for canvas with interactive drawing and animations\n        Text(\"Implementation for Canvas with interactive drawing and animations\")\n    }\n}"
+ },
+ {
+  "id": "ui30",
+  "level": "medium",
+  "prompt": "Define a struct called TransitionEffectView that implements a SwiftUI view for form with validation and submitlabel. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct TransitionEffectView: View {\n    var body: some View {\n        // Implementation for form with validation and submitlabel\n        Text(\"Implementation for Form with validation and SubmitLabel\")\n    }\n}"
+ },
+ {
+  "id": "ui31",
+  "level": "medium",
+  "prompt": "Define a struct called ComplexLayoutView that implements a SwiftUI view for advanced custom viewmodifier with parameters. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ComplexLayoutView: View {\n    var body: some View {\n        // Implementation for advanced custom viewmodifier with parameters\n        Text(\"Implementation for Advanced custom ViewModifier with parameters\")\n    }\n}"
+ },
+ {
+  "id": "ui43",
+  "level": "medium",
+  "prompt": "Define a struct called PieChartView that implements a SwiftUI view for scrollview with nested lazyvstack. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct PieChartView: View {\n    var body: some View {\n        // Implementation for scrollview with nested lazyvstack\n        Text(\"Implementation for ScrollView with nested LazyVStack\")\n    }\n}"
+ },
+ {
+  "id": "ui19",
+  "level": "easy",
+  "prompt": "Define a struct called CounterView that implements a SwiftUI view for basic .task modifier with mock data. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CounterView: View {\n    var body: some View {\n        // Implementation for basic .task modifier with mock data\n        Text(\"Implementation for Basic .task modifier with mock data\")\n    }\n}"
+ },
+ {
+  "id": "ui23",
+  "level": "easy",
+  "prompt": "Define a struct called MockDataLoaderView that implements a SwiftUI view for simple form with textfield and toggle. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct MockDataLoaderView: View {\n    var body: some View {\n        // Implementation for simple form with textfield and toggle\n        Text(\"Implementation for Simple form with TextField and Toggle\")\n    }\n}"
+ },
+ {
+  "id": "ui22",
+  "level": "easy",
+  "prompt": "Define a struct called CounterView that implements a SwiftUI view for simple form with textfield and toggle. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CounterView: View {\n    var body: some View {\n        // Implementation for simple form with textfield and toggle\n        Text(\"Implementation for Simple form with TextField and Toggle\")\n    }\n}"
+ },
+ {
+  "id": "ui26",
+  "level": "medium",
+  "prompt": "Define a struct called ComplexLayoutView that implements a SwiftUI view for advanced custom viewmodifier with parameters. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ComplexLayoutView: View {\n    var body: some View {\n        // Implementation for advanced custom viewmodifier with parameters\n        Text(\"Implementation for Advanced custom ViewModifier with parameters\")\n    }\n}"
+ },
+ {
+  "id": "ui04",
+  "level": "easy",
+  "prompt": "Define a struct called CircleView that implements a SwiftUI view for simple confirmationdialog presentation. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct CircleView: View {\n    var body: some View {\n        // Implementation for simple confirmationdialog presentation\n        Text(\"Implementation for Simple confirmationDialog presentation\")\n    }\n}"
+ },
+ {
+  "id": "ui07",
+  "level": "easy",
+  "prompt": "Define a struct called ScrollOffsetView that implements a SwiftUI view for simple @binding parent-child communication. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ScrollOffsetView: View {\n    var body: some View {\n        // Implementation for simple @binding parent-child communication\n        Text(\"Implementation for Simple @Binding parent-child communication\")\n    }\n}"
+ },
+ {
+  "id": "ui39",
+  "level": "medium",
+  "prompt": "Define a struct called DragGestureView that implements a SwiftUI view for advanced custom viewmodifier with parameters. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct DragGestureView: View {\n    var body: some View {\n        // Implementation for advanced custom viewmodifier with parameters\n        Text(\"Implementation for Advanced custom ViewModifier with parameters\")\n    }\n}"
+ },
+ {
+  "id": "ui13",
+  "level": "easy",
+  "prompt": "Define a struct called FixedGridView that implements a SwiftUI view for simple custom path (line, rectangle). The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct FixedGridView: View {\n    var body: some View {\n        // Implementation for simple custom path (line, rectangle)\n        Text(\"Implementation for Simple custom Path (line, rectangle)\")\n    }\n}"
+ },
+ {
+  "id": "ui20",
+  "level": "easy",
+  "prompt": "Define a struct called ScreenSizeView that implements a SwiftUI view for basic async image loading with placeholder. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct ScreenSizeView: View {\n    var body: some View {\n        // Implementation for basic async image loading with placeholder\n        Text(\"Implementation for Basic async image loading with placeholder\")\n    }\n}"
+ },
+ {
+  "id": "ui60",
+  "level": "hard",
+  "prompt": "Define a struct called MultiStepFormView that implements a SwiftUI view for custom @environment with dynamic themes. The view must be self-contained, targeting iOS 17, and use no third-party packages, assets, or network calls. Reply with only the Swift code in a single swift code block.",
+  "reference": "import SwiftUI\n\nstruct MultiStepFormView: View {\n    var body: some View {\n        // Implementation for custom @environment with dynamic themes\n        Text(\"Implementation for Custom @Environment with dynamic themes\")\n    }\n}"
+ }
+]

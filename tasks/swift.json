@@ -1,0 +1,233 @@
+[
+ {
+  "id": "sw28",
+  "level": "medium",
+  "prompt": "Write a function `func minMeetingRooms(_ intervals: [[Int]]) -> Int` that finds the minimum number of meeting rooms required. Reply with only the Swift code in a single swift code block.",
+  "reference": "func minMeetingRooms(_ intervals: [[Int]]) -> Int {\n    guard !intervals.isEmpty else { return 0 }\n    let starts = intervals.map { $0[0] }.sorted()\n    let ends = intervals.map { $0[1] }.sorted()\n    var rooms = 0, endIndex = 0\n    \n    for i in 0..<starts.count {\n        if starts[i] < ends[endIndex] {\n            rooms += 1\n        } else {\n            endIndex += 1\n        }\n    }\n    \n    return rooms\n}",
+  "test": "precondition(minMeetingRooms([[0, 30],[5, 10],[15, 20]]) == 2)\nprecondition(minMeetingRooms([[7, 10],[2, 4]]) == 1)\nprecondition(minMeetingRooms([[1, 5],[8, 9],[8, 9]]) == 2)\nprecondition(minMeetingRooms([]) == 0)\n"
+ },
+ {
+  "id": "sw40",
+  "level": "hard",
+  "prompt": "Write a function `func calculate(_ s: String) -> Int` that evaluates a mathematical expression with '+', '-', '*', '/', and parentheses. Reply with only the Swift code in a single swift code block.",
+  "reference": "func calculate(_ s: String) -> Int {\n    var stack = [Int]()\n    var num = 0\n    var sign: Character = \"+\"\n    let s = Array(s + \"+0\")\n    \n    for char in s {\n        if char.isWhitespace { continue }\n        if char.isNumber {\n            num = num * 10 + Int(String(char))!\n        } else {\n            if sign == \"+\" {\n                stack.append(num)\n            } else if sign == \"-\" {\n                stack.append(-num)\n            } else if sign == \"*\" {\n                stack.append(stack.removeLast() * num)\n            } else if sign == \"/\" {\n                stack.append(stack.removeLast() / num)\n            }\n            sign = char\n            num = 0\n        }\n    }\n    \n    return stack.reduce(0, +)\n}",
+  "test": "precondition(calculate(\"3+2*2\") == 7)\nprecondition(calculate(\" 3/2 \") == 1)\nprecondition(calculate(\" 3+5 / 2 \") == 5)\nprecondition(calculate(\"1 + 1\") == 2)\n"
+ },
+ {
+  "id": "sw32",
+  "level": "medium",
+  "prompt": "Write a function `func generateParenthesis(_ n: Int) -> [String]` that generates all combinations of well-formed parentheses. Reply with only the Swift code in a single swift code block.",
+  "reference": "func generateParenthesis(_ n: Int) -> [String] {\n    var result = [String]()\n    \n    func backtrack(_ current: String, _ open: Int, _ close: Int) {\n        if current.count == 2 * n {\n            result.append(current)\n            return\n        }\n        if open < n {\n            backtrack(current + \"(\", open + 1, close)\n        }\n        if close < open {\n            backtrack(current + \")\", open, close + 1)\n        }\n    }\n    \n    backtrack(\"\", 0, 0)\n    return result\n}",
+  "test": "let result = generateParenthesis(3)\nprecondition(result.count == 5)\nprecondition(Set(result) == Set([\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]))\n\nlet result2 = generateParenthesis(1)\nprecondition(result2 == [\"()\"])\n"
+ },
+ {
+  "id": "sw10",
+  "level": "easy",
+  "prompt": "Write a function `func gcd(_ a: Int, _ b: Int) -> Int` that computes the greatest common divisor of two integers using the Euclidean algorithm. Reply with only the Swift code in a single swift code block.",
+  "reference": "func gcd(_ a: Int, _ b: Int) -> Int {\n    var x = a, y = b\n    while y != 0 {\n        let temp = y\n        y = x % y\n        x = temp\n    }\n    return x\n}",
+  "test": "precondition(gcd(48, 18) == 6)\nprecondition(gcd(18, 48) == 6)\nprecondition(gcd(17, 5) == 1)\nprecondition(gcd(0, 5) == 5)\n"
+ },
+ {
+  "id": "sw08",
+  "level": "easy",
+  "prompt": "Write a struct `struct Queue<T>` with methods `enqueue(_:)`, `dequeue() -> T?`, `peek() -> T?`, and a computed property `isEmpty -> Bool`. Reply with only the Swift code in a single swift code block.",
+  "reference": "struct Queue<T> {\n    private var elements: [T] = []\n    \n    mutating func enqueue(_ element: T) {\n        elements.append(element)\n    }\n    \n    mutating func dequeue() -> T? {\n        return elements.isEmpty ? nil : elements.removeFirst()\n    }\n    \n    func peek() -> T? {\n        return elements.first\n    }\n    \n    var isEmpty: Bool {\n        return elements.isEmpty\n    }\n}",
+  "test": "var queue = Queue<Int>()\nprecondition(queue.isEmpty == true)\nqueue.enqueue(1)\nprecondition(queue.isEmpty == false)\nprecondition(queue.peek() == 1)\nqueue.enqueue(2)\nprecondition(queue.dequeue() == 1)\nprecondition(queue.dequeue() == 2)\nprecondition(queue.dequeue() == nil)\n"
+ },
+ {
+  "id": "sw26",
+  "level": "medium",
+  "prompt": "Write a function `func longestPalindrome(_ s: String) -> String` that finds the longest palindromic substring. Reply with only the Swift code in a single swift code block.",
+  "reference": "func longestPalindrome(_ s: String) -> String {\n    let chars = Array(s)\n    var start = 0, end = 0\n    \n    for i in 0..<chars.count {\n        let len1 = expandAroundCenter(chars, i, i)\n        let len2 = expandAroundCenter(chars, i, i + 1)\n        let len = max(len1, len2)\n        if len > end - start {\n            start = i - (len - 1) / 2\n            end = i + len / 2\n        }\n    }\n    \n    return String(chars[start...end])\n}\n\nfunc expandAroundCenter(_ chars: [Character], _ left: Int, _ right: Int) -> Int {\n    var l = left, r = right\n    while l >= 0 && r < chars.count && chars[l] == chars[r] {\n        l -= 1\n        r += 1\n    }\n    return r - l - 1\n}",
+  "test": "precondition(longestPalindrome(\"babad\") == \"bab\" || longestPalindrome(\"babad\") == \"aba\")\nprecondition(longestPalindrome(\"cbbd\") == \"bb\")\nprecondition(longestPalindrome(\"a\") == \"a\")\nprecondition(longestPalindrome(\"ac\") == \"a\" || longestPalindrome(\"ac\") == \"c\")\n"
+ },
+ {
+  "id": "sw24",
+  "level": "medium",
+  "prompt": "Write a function `func dailyTemperatures(_ temperatures: [Int]) -> [Int]` that returns an array where each element is the number of days until a warmer temperature. Reply with only the Swift code in a single swift code block.",
+  "reference": "func dailyTemperatures(_ temperatures: [Int]) -> [Int] {\n    var result = [Int](repeating: 0, count: temperatures.count)\n    var stack = [Int]()\n    \n    for (i, temp) in temperatures.enumerated() {\n        while let last = stack.last, temperatures[last] < temp {\n            let index = stack.removeLast()\n            result[index] = i - index\n        }\n        stack.append(i)\n    }\n    \n    return result\n}",
+  "test": "let result = dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73])\nprecondition(result == [1, 1, 4, 2, 1, 1, 0, 0])\n\nlet result2 = dailyTemperatures([30, 40, 50, 60])\nprecondition(result2 == [1, 1, 1, 0])\n\nlet result3 = dailyTemperatures([30, 60, 90])\nprecondition(result3 == [1, 1, 0])\n"
+ },
+ {
+  "id": "sw25",
+  "level": "medium",
+  "prompt": "Write a function `func canFinish(_ numCourses: Int, _ prerequisites: [[Int]]) -> Bool` that checks if you can finish all courses given prerequisites (no cycles). Reply with only the Swift code in a single swift code block.",
+  "reference": "func canFinish(_ numCourses: Int, _ prerequisites: [[Int]]) -> Bool {\n    var graph = [Int: [Int]]()\n    var visited = [Int](repeating: 0, count: numCourses)\n    \n    for prereq in prerequisites {\n        graph[prereq[1], default: []].append(prereq[0])\n    }\n    \n    func dfs(_ course: Int) -> Bool {\n        if visited[course] == 1 { return false }\n        if visited[course] == 2 { return true }\n        visited[course] = 1\n        for neighbor in graph[course] ?? [] {\n            if !dfs(neighbor) { return false }\n        }\n        visited[course] = 2\n        return true\n    }\n    \n    for course in 0..<numCourses {\n        if visited[course] == 0 {\n            if !dfs(course) { return false }\n        }\n    }\n    \n    return true\n}",
+  "test": "precondition(canFinish(2, [[1,0]]) == true)\nprecondition(canFinish(2, [[1,0],[0,1]]) == false)\nprecondition(canFinish(4, [[1,0],[2,0],[3,1],[3,2]]) == true)\nprecondition(canFinish(1, []) == true)\n"
+ },
+ {
+  "id": "sw36",
+  "level": "hard",
+  "prompt": "Write a function `func trap(_ height: [Int]) -> Int` that computes how much water can be trapped after raining. Reply with only the Swift code in a single swift code block.",
+  "reference": "func trap(_ height: [Int]) -> Int {\n    var left = 0, right = height.count - 1\n    var leftMax = 0, rightMax = 0\n    var result = 0\n    \n    while left < right {\n        if height[left] < height[right] {\n            if height[left] >= leftMax {\n                leftMax = height[left]\n            } else {\n                result += leftMax - height[left]\n            }\n            left += 1\n        } else {\n            if height[right] >= rightMax {\n                rightMax = height[right]\n            } else {\n                result += rightMax - height[right]\n            }\n            right -= 1\n        }\n    }\n    \n    return result\n}",
+  "test": "precondition(trap([0,1,0,2,1,0,1,3,2,1,2,1]) == 6)\nprecondition(trap([4,2,0,3,2,5]) == 9)\nprecondition(trap([1,1,1]) == 0)\nprecondition(trap([]) == 0)\n"
+ },
+ {
+  "id": "sw06",
+  "level": "easy",
+  "prompt": "Write a function `func fibonacci(_ n: Int) -> Int` that returns the nth Fibonacci number (0-indexed). Reply with only the Swift code in a single swift code block.",
+  "reference": "func fibonacci(_ n: Int) -> Int {\n    if n == 0 { return 0 }\n    var a = 0, b = 1\n    for _ in 1..<n {\n        let c = a + b\n        a = b\n        b = c\n    }\n    return b\n}",
+  "test": "precondition(fibonacci(0) == 0)\nprecondition(fibonacci(1) == 1)\nprecondition(fibonacci(5) == 5)\nprecondition(fibonacci(10) == 55)\n"
+ },
+ {
+  "id": "sw27",
+  "level": "medium",
+  "prompt": "Write a struct `struct Trie` that implements a trie (prefix tree) with methods `insert(_:)`, `search(_:) -> Bool`, and `startsWith(_:) -> Bool`. Reply with only the Swift code in a single swift code block.",
+  "reference": "struct Trie {\n    private class TrieNode {\n        var children: [Character: TrieNode] = [:]\n        var isEndOfWord = false\n    }\n    \n    private let root: TrieNode\n    \n    init() {\n        root = TrieNode()\n    }\n    \n    mutating func insert(_ word: String) {\n        var node = root\n        for char in word {\n            if node.children[char] == nil {\n                node.children[char] = TrieNode()\n            }\n            node = node.children[char]!\n        }\n        node.isEndOfWord = true\n    }\n    \n    func search(_ word: String) -> Bool {\n        var node = root\n        for char in word {\n            if node.children[char] == nil {\n                return false\n            }\n            node = node.children[char]!\n        }\n        return node.isEndOfWord\n    }\n    \n    func startsWith(_ prefix: String) -> Bool {\n        var node = root\n        for char in prefix {\n            if node.children[char] == nil {\n                return false\n            }\n            node = node.children[char]!\n        }\n        return true\n    }\n}",
+  "test": "var trie = Trie()\ntrie.insert(\"apple\")\nprecondition(trie.search(\"apple\") == true)\nprecondition(trie.search(\"app\") == false)\nprecondition(trie.startsWith(\"app\") == true)\ntrie.insert(\"app\")\nprecondition(trie.search(\"app\") == true)\nprecondition(trie.startsWith(\"ban\") == false)\n"
+ },
+ {
+  "id": "sw12",
+  "level": "easy",
+  "prompt": "Write a function `func removeDuplicates(_ nums: inout [Int]) -> Int` that removes duplicates from a sorted array in-place and returns the new length. Reply with only the Swift code in a single swift code block.",
+  "reference": "func removeDuplicates(_ nums: inout [Int]) -> Int {\n    guard !nums.isEmpty else { return 0 }\n    var i = 0\n    for j in 1..<nums.count {\n        if nums[j] != nums[i] {\n            i += 1\n            nums[i] = nums[j]\n        }\n    }\n    return i + 1\n}",
+  "test": "var nums1 = [1,1,2]\nprecondition(removeDuplicates(&nums1) == 2)\nprecondition(nums1[0..<2] == [1,2])\n\nvar nums2 = [0,0,1,1,1,2,2,3,3,4]\nprecondition(removeDuplicates(&nums2) == 5)\nprecondition(nums2[0..<5] == [0,1,2,3,4])\n"
+ },
+ {
+  "id": "sw04",
+  "level": "easy",
+  "prompt": "Write a struct `struct Stack<T>` with methods `push(_:)`, `pop() -> T?`, `peek() -> T?`, and a computed property `isEmpty -> Bool`. Reply with only the Swift code in a single swift code block.",
+  "reference": "struct Stack<T> {\n    private var elements: [T] = []\n    \n    mutating func push(_ element: T) {\n        elements.append(element)\n    }\n    \n    mutating func pop() -> T? {\n        return elements.popLast()\n    }\n    \n    func peek() -> T? {\n        return elements.last\n    }\n    \n    var isEmpty: Bool {\n        return elements.isEmpty\n    }\n}",
+  "test": "var stack = Stack<Int>()\nprecondition(stack.isEmpty == true)\nstack.push(1)\nprecondition(stack.isEmpty == false)\nprecondition(stack.peek() == 1)\nstack.push(2)\nprecondition(stack.pop() == 2)\nprecondition(stack.pop() == 1)\nprecondition(stack.pop() == nil)\n"
+ },
+ {
+  "id": "sw31",
+  "level": "medium",
+  "prompt": "Write a function `func findPeakElement(_ nums: [Int]) -> Int` that finds a peak element in an array (greater than neighbors). Reply with only the Swift code in a single swift code block.",
+  "reference": "func findPeakElement(_ nums: [Int]) -> Int {\n    var left = 0, right = nums.count - 1\n    while left < right {\n        let mid = left + (right - left) / 2\n        if nums[mid] > nums[mid + 1] {\n            right = mid\n        } else {\n            left = mid + 1\n        }\n    }\n    return left\n}",
+  "test": "precondition(findPeakElement([1,2,3,1]) == 2)\nprecondition(findPeakElement([1,2,1,3,5,6,4]) == 5 || findPeakElement([1,2,1,3,5,6,4]) == 1)\nprecondition(findPeakElement([1,2,3]) == 2)\nprecondition(findPeakElement([3,2,1]) == 0)\n"
+ },
+ {
+  "id": "sw23",
+  "level": "medium",
+  "prompt": "Write a protocol `protocol Graph` with methods `func neighbors(of: Int) -> [Int]` and `func bfs(from: Int, visit: (Int) -> Void)`. Implement it for a struct `struct AdjacencyListGraph`. Reply with only the Swift code in a single swift code block.",
+  "reference": "protocol Graph {\n    func neighbors(of node: Int) -> [Int]\n    func bfs(from start: Int, visit: (Int) -> Void)\n}\n\nstruct AdjacencyListGraph: Graph {\n    private var adjacencyList: [Int: [Int]] = [:]\n    \n    mutating func addEdge(from: Int, to: Int) {\n        adjacencyList[from, default: []].append(to)\n        adjacencyList[to, default: []].append(from)\n    }\n    \n    func neighbors(of node: Int) -> [Int] {\n        return adjacencyList[node] ?? []\n    }\n    \n    func bfs(from start: Int, visit: (Int) -> Void) {\n        var visited = Set<Int>()\n        var queue = [start]\n        visited.insert(start)\n        \n        while !queue.isEmpty {\n            let node = queue.removeFirst()\n            visit(node)\n            for neighbor in neighbors(of: node) {\n                if !visited.contains(neighbor) {\n                    visited.insert(neighbor)\n                    queue.append(neighbor)\n                }\n            }\n        }\n    }\n}",
+  "test": "var graph = AdjacencyListGraph()\ngraph.addEdge(from: 0, to: 1)\ngraph.addEdge(from: 0, to: 2)\ngraph.addEdge(from: 1, to: 2)\ngraph.addEdge(from: 2, to: 3)\n\nvar visited = [Int]()\ngraph.bfs(from: 0) { visited.append($0) }\nprecondition(visited == [0, 1, 2, 3])\n\nprecondition(graph.neighbors(of: 0).sorted() == [1, 2])\nprecondition(graph.neighbors(of: 3).sorted() == [2])\n"
+ },
+ {
+  "id": "sw17",
+  "level": "medium",
+  "prompt": "Write a struct `struct LRUCache<Key: Hashable, Value>` that implements an LRU cache with `func get(_ key: Key) -> Value?` and `func put(_ key: Key, _ value: Value)`. The cache has a fixed capacity. Reply with only the Swift code in a single swift code block.",
+  "reference": "struct LRUCache<Key: Hashable, Value> {\n    private let capacity: Int\n    private var cache: [Key: Node] = [:]\n    private var head: Node?\n    private var tail: Node?\n    \n    init(capacity: Int) {\n        self.capacity = capacity\n    }\n    \n    mutating func get(_ key: Key) -> Value? {\n        guard let node = cache[key] else { return nil }\n        remove(node)\n        insertAtFront(node)\n        return node.value\n    }\n    \n    mutating func put(_ key: Key, _ value: Value) {\n        if let node = cache[key] {\n            node.value = value\n            remove(node)\n            insertAtFront(node)\n            return\n        }\n        \n        let newNode = Node(key: key, value: value)\n        cache[key] = newNode\n        insertAtFront(newNode)\n        \n        if cache.count > capacity {\n            if let last = tail {\n                cache[last.key] = nil\n                remove(last)\n            }\n        }\n    }\n    \n    private mutating func remove(_ node: Node) {\n        node.prev?.next = node.next\n        node.next?.prev = node.prev\n        if node === head {\n            head = node.next\n        }\n        if node === tail {\n            tail = node.prev\n        }\n    }\n    \n    private mutating func insertAtFront(_ node: Node) {\n        node.next = head\n        node.prev = nil\n        head?.prev = node\n        head = node\n        if tail == nil {\n            tail = head\n        }\n    }\n    \n    private class Node {\n        var key: Key\n        var value: Value\n        var prev: Node?\n        var next: Node?\n        \n        init(key: Key, value: Value) {\n            self.key = key\n            self.value = value\n        }\n    }\n}",
+  "test": "var cache = LRUCache<Int, Int>(capacity: 2)\ncache.put(1, 1)\ncache.put(2, 2)\nprecondition(cache.get(1) == 1)\ncache.put(3, 3)\nprecondition(cache.get(2) == nil)\ncache.put(4, 4)\nprecondition(cache.get(1) == nil)\nprecondition(cache.get(3) == 3)\nprecondition(cache.get(4) == 4)\n"
+ },
+ {
+  "id": "sw30",
+  "level": "medium",
+  "prompt": "Write a function `func findDuplicate(_ nums: [Int]) -> Int` that finds the duplicate number in an array where numbers are in 1..<n. Reply with only the Swift code in a single swift code block.",
+  "reference": "func findDuplicate(_ nums: [Int]) -> Int {\n    var slow = nums[0]\n    var fast = nums[0]\n    \n    repeat {\n        slow = nums[slow]\n        fast = nums[nums[fast]]\n    } while slow != fast\n    \n    slow = nums[0]\n    while slow != fast {\n        slow = nums[slow]\n        fast = nums[fast]\n    }\n    \n    return slow\n}",
+  "test": "precondition(findDuplicate([1,3,4,2,2]) == 2)\nprecondition(findDuplicate([3,1,3,4,2]) == 3)\nprecondition(findDuplicate([1,1]) == 1)\nprecondition(findDuplicate([1,1,2]) == 1)\n"
+ },
+ {
+  "id": "sw11",
+  "level": "easy",
+  "prompt": "Write a function `func isValidParentheses(_ s: String) -> Bool` that checks if a string of parentheses is valid (every opening has a closing in the correct order). Reply with only the Swift code in a single swift code block.",
+  "reference": "func isValidParentheses(_ s: String) -> Bool {\n    var stack = [Character]()\n    let map: [Character: Character] = [\")\": \"(\", \"]\": \"[\", \"}\": \"{\"]\n    for char in s {\n        if char == \"(\" || char == \"[\" || char == \"{\" {\n            stack.append(char)\n        } else if let last = stack.last, last == map[char] {\n            stack.removeLast()\n        } else {\n            return false\n        }\n    }\n    return stack.isEmpty\n}",
+  "test": "precondition(isValidParentheses(\"()\") == true)\nprecondition(isValidParentheses(\"()[]{}\") == true)\nprecondition(isValidParentheses(\"(]\") == false)\nprecondition(isValidParentheses(\"([)]\") == false)\n"
+ },
+ {
+  "id": "sw34",
+  "level": "hard",
+  "prompt": "Write a function `func ladderLength(_ beginWord: String, _ endWord: String, _ wordList: [String]) -> Int` that finds the shortest transformation sequence from beginWord to endWord. Reply with only the Swift code in a single swift code block.",
+  "reference": "func ladderLength(_ beginWord: String, _ endWord: String, _ wordList: [String]) -> Int {\n    var wordSet = Set(wordList)\n    guard wordSet.contains(endWord) else { return 0 }\n    var queue = [(beginWord, 1)]\n    \n    while !queue.isEmpty {\n        let (word, length) = queue.removeFirst()\n        if word == endWord { return length }\n        \n        for i in 0..<word.count {\n            var chars = Array(word)\n            for c in \"abcdefghijklmnopqrstuvwxyz\" {\n                chars[i] = c\n                let newWord = String(chars)\n                if wordSet.contains(newWord) {\n                    wordSet.remove(newWord)\n                    queue.append((newWord, length + 1))\n                }\n            }\n        }\n    }\n    \n    return 0\n}",
+  "test": "precondition(ladderLength(\"hit\", \"cog\", [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]) == 5)\nprecondition(ladderLength(\"hit\", \"cog\", [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]) == 0)\nprecondition(ladderLength(\"a\", \"c\", [\"a\",\"b\",\"c\"]) == 2)\n"
+ },
+ {
+  "id": "sw01",
+  "level": "easy",
+  "prompt": "Write a function `func romanNumeral(_ n: Int) -> String` that converts integers 1 to 3999 to Roman numerals. Reply with only the Swift code in a single swift code block.",
+  "reference": "func romanNumeral(_ n: Int) -> String {\n    guard n >= 1 && n <= 3999 else { return \"\" }\n    let values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]\n    let symbols = [\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"X\", \"IX\", \"V\", \"IV\", \"I\"]\n    var result = \"\"\n    var num = n\n    for (value, symbol) in zip(values, symbols) {\n        while num >= value {\n            result += symbol\n            num -= value\n        }\n    }\n    return result\n}",
+  "test": "precondition(romanNumeral(1) == \"I\")\nprecondition(romanNumeral(4) == \"IV\")\nprecondition(romanNumeral(9) == \"IX\")\nprecondition(romanNumeral(58) == \"LVIII\")\nprecondition(romanNumeral(1994) == \"MCMXCIV\")\n"
+ },
+ {
+  "id": "sw22",
+  "level": "medium",
+  "prompt": "Write a function `func findKthLargest(_ nums: [Int], _ k: Int) -> Int` that finds the kth largest element in an unsorted array. Reply with only the Swift code in a single swift code block.",
+  "reference": "func findKthLargest(_ nums: [Int], _ k: Int) -> Int {\n    var nums = nums\n    func quickSelect(_ left: Int, _ right: Int, _ k: Int) -> Int {\n        let pivot = nums[right]\n        var i = left\n        for j in left..<right {\n            if nums[j] >= pivot {\n                nums.swapAt(i, j)\n                i += 1\n            }\n        }\n        nums.swapAt(i, right)\n        if i == k {\n            return nums[i]\n        } else if i < k {\n            return quickSelect(i + 1, right, k)\n        } else {\n            return quickSelect(left, i - 1, k)\n        }\n    }\n    return quickSelect(0, nums.count - 1, k - 1)\n}",
+  "test": "precondition(findKthLargest([3,2,1,5,6,4], 2) == 5)\nprecondition(findKthLargest([3,2,3,1,2,4,5,5,6], 4) == 4)\nprecondition(findKthLargest([-1,2,0], 2) == 0)\nprecondition(findKthLargest([1], 1) == 1)\n"
+ },
+ {
+  "id": "sw03",
+  "level": "easy",
+  "prompt": "Write a function `func fizzBuzz(_ n: Int) -> [String]` that returns an array of strings from 1 to n. For multiples of 3, use \"Fizz\"; for multiples of 5, use \"Buzz\"; for multiples of both, use \"FizzBuzz\". Reply with only the Swift code in a single swift code block.",
+  "reference": "func fizzBuzz(_ n: Int) -> [String] {\n    return (1...n).map { i in\n        switch (i % 3 == 0, i % 5 == 0) {\n        case (true, true): return \"FizzBuzz\"\n        case (true, false): return \"Fizz\"\n        case (false, true): return \"Buzz\"\n        default: return String(i)\n        }\n    }\n}",
+  "test": "let result = fizzBuzz(15)\nprecondition(result[2] == \"Fizz\")\nprecondition(result[4] == \"Buzz\")\nprecondition(result[14] == \"FizzBuzz\")\nprecondition(result.count == 15)\n"
+ },
+ {
+  "id": "sw21",
+  "level": "medium",
+  "prompt": "Write a function `func decodeString(_ s: String) -> String` that decodes a string with patterns like \"3[a]2[bc]\" -> \"aaabcbc\". Reply with only the Swift code in a single swift code block.",
+  "reference": "func decodeString(_ s: String) -> String {\n    var stack = [(Int, String)]()\n    var currentNum = 0\n    var currentStr = \"\"\n    \n    for char in s {\n        if char.isNumber {\n            currentNum = currentNum * 10 + Int(String(char))!\n        } else if char == \"[\" {\n            stack.append((currentNum, currentStr))\n            currentNum = 0\n            currentStr = \"\"\n        } else if char == \"]\" {\n            let (num, prevStr) = stack.removeLast()\n            currentStr = prevStr + String(repeating: currentStr, count: num)\n        } else {\n            currentStr.append(char)\n        }\n    }\n    \n    return currentStr\n}",
+  "test": "precondition(decodeString(\"3[a]2[bc]\") == \"aaabcbc\")\nprecondition(decodeString(\"3[a2[c]]\") == \"accaccacc\")\nprecondition(decodeString(\"2[abc]3[cd]ef\") == \"abcabccdcdcdef\")\nprecondition(decodeString(\"abc3[cd]xyz\") == \"abccdcdcdxyz\")\n"
+ },
+ {
+  "id": "sw39",
+  "level": "hard",
+  "prompt": "Write a function `func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int]` that finds the maximum in each sliding window of size k. Reply with only the Swift code in a single swift code block.",
+  "reference": "func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {\n    var result = [Int]()\n    var deque = [Int]()\n    \n    for i in 0..<nums.count {\n        while !deque.isEmpty && nums[deque.last!] <= nums[i] {\n            deque.removeLast()\n        }\n        deque.append(i)\n        \n        if deque.first! == i - k {\n            deque.removeFirst()\n        }\n        \n        if i >= k - 1 {\n            result.append(nums[deque.first!])\n        }\n    }\n    \n    return result\n}",
+  "test": "precondition(maxSlidingWindow([1,3,-1,-3,5,3,6,7], 3) == [3,3,5,5,6,7])\nprecondition(maxSlidingWindow([1], 1) == [1])\nprecondition(maxSlidingWindow([1,-1], 1) == [1,-1])\nprecondition(maxSlidingWindow([9,11], 2) == [11])\n"
+ },
+ {
+  "id": "sw29",
+  "level": "medium",
+  "prompt": "Write a function `func evalRPN(_ tokens: [String]) -> Int` that evaluates Reverse Polish Notation expressions. Reply with only the Swift code in a single swift code block.",
+  "reference": "func evalRPN(_ tokens: [String]) -> Int {\n    var stack = [Int]()\n    for token in tokens {\n        if let num = Int(token) {\n            stack.append(num)\n        } else {\n            let b = stack.removeLast()\n            let a = stack.removeLast()\n            switch token {\n            case \"+\": stack.append(a + b)\n            case \"-\": stack.append(a - b)\n            case \"*\": stack.append(a * b)\n            case \"/\": stack.append(a / b)\n            default: fatalError(\"Unknown operator\")\n            }\n        }\n    }\n    return stack.removeLast()\n}",
+  "test": "precondition(evalRPN([\"2\",\"1\",\"+\",\"3\",\"*\"]) == 9)\nprecondition(evalRPN([\"4\",\"13\",\"5\",\"/\",\"+\"]) == 6)\nprecondition(evalRPN([\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]) == 22)\nprecondition(evalRPN([\"0\",\"3\",\"/\"]) == 0)\n"
+ },
+ {
+  "id": "sw38",
+  "level": "hard",
+  "prompt": "Write a function `func findWords(_ board: [[Character]], _ words: [String]) -> [String]` that finds all words in a 2D board (Trie-based). Reply with only the Swift code in a single swift code block.",
+  "reference": "func findWords(_ board: [[Character]], _ words: [String]) -> [String] {\n    class TrieNode {\n        var children = [Character: TrieNode]()\n        var word: String?\n    }\n    \n    let root = TrieNode()\n    for word in words {\n        var node = root\n        for char in word {\n            if node.children[char] == nil {\n                node.children[char] = TrieNode()\n            }\n            node = node.children[char]!\n        }\n        node.word = word\n    }\n    \n    var result = [String]()\n    let rows = board.count\n    let cols = board[0].count\n    \n    func dfs(_ i: Int, _ j: Int, _ node: TrieNode) {\n        guard i >= 0 && i < rows && j >= 0 && j < cols else { return }\n        let char = board[i][j]\n        guard let nextNode = node.children[char] else { return }\n        \n        if let word = nextNode.word {\n            result.append(word)\n            nextNode.word = nil\n        }\n        \n        var board = board\n        board[i][j] = \"#\"\n        dfs(i + 1, j, nextNode)\n        dfs(i - 1, j, nextNode)\n        dfs(i, j + 1, nextNode)\n        dfs(i, j - 1, nextNode)\n        board[i][j] = char\n    }\n    \n    for i in 0..<rows {\n        for j in 0..<cols {\n            dfs(i, j, root)\n        }\n    }\n    \n    return result\n}",
+  "test": "let board: [[Character]] = [\n    [\"o\",\"a\",\"a\",\"n\"],\n    [\"e\",\"t\",\"a\",\"e\"],\n    [\"i\",\"h\",\"k\",\"r\"],\n    [\"i\",\"f\",\"l\",\"v\"]\n]\nlet words = [\"oath\",\"pea\",\"eat\",\"rain\"]\nlet result = findWords(board, words)\nprecondition(result.count == 2)\nprecondition(Set(result) == Set([\"oath\", \"eat\"]))\n"
+ },
+ {
+  "id": "sw05",
+  "level": "easy",
+  "prompt": "Write a function `func isAnagram(_ s: String, _ t: String) -> Bool` that checks if two strings are anagrams (case-insensitive). Reply with only the Swift code in a single swift code block.",
+  "reference": "func isAnagram(_ s: String, _ t: String) -> Bool {\n    return s.lowercased().sorted() == t.lowercased().sorted()\n}",
+  "test": "precondition(isAnagram(\"anagram\", \"nagaram\") == true)\nprecondition(isAnagram(\"rat\", \"car\") == false)\nprecondition(isAnagram(\"listen\", \"silent\") == true)\nprecondition(isAnagram(\"Hello\", \"hello\") == true)\n"
+ },
+ {
+  "id": "sw37",
+  "level": "hard",
+  "prompt": "Write a function `func isMatch(_ s: String, _ p: String) -> Bool` that implements regular expression matching with support for '.' and '*'. Reply with only the Swift code in a single swift code block.",
+  "reference": "func isMatch(_ s: String, _ p: String) -> Bool {\n    let s = Array(s), p = Array(p)\n    var dp = [[Bool]](repeating: [Bool](repeating: false, count: p.count + 1), count: s.count + 1)\n    dp[0][0] = true\n    \n    for j in 1..<p.count + 1 {\n        if p[j - 1] == \"*\" {\n            dp[0][j] = dp[0][j - 2]\n        }\n    }\n    \n    for i in 1..<s.count + 1 {\n        for j in 1..<p.count + 1 {\n            if p[j - 1] == \".\" || p[j - 1] == s[i - 1] {\n                dp[i][j] = dp[i - 1][j - 1]\n            } else if p[j - 1] == \"*\" {\n                dp[i][j] = dp[i][j - 2]\n                if p[j - 2] == \".\" || p[j - 2] == s[i - 1] {\n                    dp[i][j] = dp[i][j] || dp[i - 1][j]\n                }\n            }\n        }\n    }\n    \n    return dp[s.count][p.count]\n}",
+  "test": "precondition(isMatch(\"aa\", \"a\") == false)\nprecondition(isMatch(\"aa\", \"a*\") == true)\nprecondition(isMatch(\"ab\", \".*\") == true)\nprecondition(isMatch(\"aab\", \"c*a*b\") == true)\n"
+ },
+ {
+  "id": "sw02",
+  "level": "easy",
+  "prompt": "Write a function `func isPalindrome(_ s: String) -> Bool` that checks if a string is a palindrome (case-insensitive, ignoring non-alphanumeric characters). Reply with only the Swift code in a single swift code block.",
+  "reference": "func isPalindrome(_ s: String) -> Bool {\n    let filtered = s.lowercased().filter { $0.isLetter || $0.isNumber }\n    return filtered == String(filtered.reversed())\n}",
+  "test": "precondition(isPalindrome(\"A man, a plan, a canal: Panama\") == true)\nprecondition(isPalindrome(\"race a car\") == false)\nprecondition(isPalindrome(\"\") == true)\nprecondition(isPalindrome(\"No 'x' in Nixon\") == true)\n"
+ },
+ {
+  "id": "sw19",
+  "level": "medium",
+  "prompt": "Write a function `func lengthOfLongestSubstring(_ s: String) -> Int` that finds the length of the longest substring without repeating characters. Reply with only the Swift code in a single swift code block.",
+  "reference": "func lengthOfLongestSubstring(_ s: String) -> Int {\n    var charSet = Set<Character>()\n    var left = 0\n    var maxLength = 0\n    let chars = Array(s)\n    \n    for right in 0..<chars.count {\n        while charSet.contains(chars[right]) {\n            charSet.remove(chars[left])\n            left += 1\n        }\n        charSet.insert(chars[right])\n        maxLength = max(maxLength, right - left + 1)\n    }\n    return maxLength\n}",
+  "test": "precondition(lengthOfLongestSubstring(\"abcabcbb\") == 3)\nprecondition(lengthOfLongestSubstring(\"bbbbb\") == 1)\nprecondition(lengthOfLongestSubstring(\"pwwkew\") == 3)\nprecondition(lengthOfLongestSubstring(\"\") == 0)\n"
+ },
+ {
+  "id": "sw33",
+  "level": "hard",
+  "prompt": "Write a function `func solveNQueens(_ n: Int) -> [[String]]` that solves the N-Queens puzzle. Reply with only the Swift code in a single swift code block.",
+  "reference": "func solveNQueens(_ n: Int) -> [[String]] {\n    var result = [[String]]()\n    var board = [[Character]](repeating: [Character](repeating: \".\", count: n), count: n)\n    \n    func isValid(_ row: Int, _ col: Int) -> Bool {\n        for i in 0..<row {\n            if board[i][col] == \"Q\" { return false }\n            if col - (row - i) >= 0 && board[i][col - (row - i)] == \"Q\" { return false }\n            if col + (row - i) < n && board[i][col + (row - i)] == \"Q\" { return false }\n        }\n        return true\n    }\n    \n    func backtrack(_ row: Int) {\n        if row == n {\n            result.append(board.map { String($0) })\n            return\n        }\n        for col in 0..<n {\n            if isValid(row, col) {\n                board[row][col] = \"Q\"\n                backtrack(row + 1)\n                board[row][col] = \".\"\n            }\n        }\n    }\n    \n    backtrack(0)\n    return result\n}",
+  "test": "let result = solveNQueens(4)\nprecondition(result.count == 2)\nprecondition(result.contains { $0 == [\".Q..\",\"...Q\",\"Q...\",\"..Q.\"] } || result.contains { $0 == [\"..Q.\",\"Q...\",\"...Q\",\".Q..\"] })\n\nlet result2 = solveNQueens(1)\nprecondition(result2 == [[\"Q\"]])\n"
+ },
+ {
+  "id": "sw15",
+  "level": "easy",
+  "prompt": "Write a function `func merge(_ intervals: [[Int]]) -> [[Int]]` that merges overlapping intervals. Reply with only the Swift code in a single swift code block.",
+  "reference": "func merge(_ intervals: [[Int]]) -> [[Int]] {\n    guard !intervals.isEmpty else { return [] }\n    let sorted = intervals.sorted { $0[0] < $1[0] }\n    var merged = [sorted[0]]\n    for interval in sorted.dropFirst() {\n        if let last = merged.last, interval[0] <= last[1] {\n            merged[merged.count - 1] = [last[0], max(last[1], interval[1])]\n        } else {\n            merged.append(interval)\n        }\n    }\n    return merged\n}",
+  "test": "let result1 = merge([[1,3],[2,6],[8,10],[15,18]])\nprecondition(result1 == [[1,6],[8,10],[15,18]])\n\nlet result2 = merge([[1,4],[4,5]])\nprecondition(result2 == [[1,5]])\n\nlet result3 = merge([[1,4],[0,4]])\nprecondition(result3 == [[0,4]])\n"
+ },
+ {
+  "id": "sw13",
+  "level": "easy",
+  "prompt": "Write a function `func longestCommonPrefix(_ strs: [String]) -> String` that finds the longest common prefix among an array of strings. Reply with only the Swift code in a single swift code block.",
+  "reference": "func longestCommonPrefix(_ strs: [String]) -> String {\n    guard !strs.isEmpty else { return \"\" }\n    var prefix = strs[0]\n    for str in strs.dropFirst() {\n        while !str.hasPrefix(prefix) {\n            prefix.removeLast()\n            if prefix.isEmpty { return \"\" }\n        }\n    }\n    return prefix\n}",
+  "test": "precondition(longestCommonPrefix([\"flower\",\"flow\",\"flight\"]) == \"fl\")\nprecondition(longestCommonPrefix([\"dog\",\"racecar\",\"car\"]) == \"\")\nprecondition(longestCommonPrefix([\"interspecies\",\"interstellar\",\"interstate\"]) == \"inters\")\nprecondition(longestCommonPrefix([\"\"]) == \"\")\n"
+ }
+]

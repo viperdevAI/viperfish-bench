@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viperfish benchmark quiz</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1b1f24; --muted: #5f6b7a; --line: #dfe3e8;
+    --accent: #0b6bcb; --ok: #1a7f37; --okbg: #e6f4ea; --bad: #b42318; --badbg: #fdecea; --code: #f2f4f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --panel: #171b21; --ink: #e6e9ee; --muted: #93a0b0; --line: #2a313a;
+      --accent: #5aa9ff; --ok: #4ac26b; --okbg: #12261a; --bad: #ff7b72; --badbg: #2d1514; --code: #0c0f13;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  header .score { margin-left: auto; display: flex; gap: 14px; color: var(--muted); font-size: 13px; }
+  header .score b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wrap { display: grid; grid-template-columns: 300px 1fr; height: calc(100vh - 53px); }
+  aside { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+  .tabs { display: flex; padding: 8px; gap: 4px; border-bottom: 1px solid var(--line); }
+  .tabs button { flex: 1; border: 0; background: none; color: var(--muted); padding: 6px 4px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tabs button.on { background: var(--code); color: var(--ink); font-weight: 600; }
+  .list { overflow: auto; flex: 1; }
+  .item { display: flex; gap: 10px; align-items: baseline; padding: 8px 14px; cursor: pointer; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .item:hover { background: var(--code); }
+  .item.on { background: var(--code); box-shadow: inset 3px 0 var(--accent); }
+  .item .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: 16px; flex: none; text-align: center; font-size: 12px; color: var(--muted); }
+  .dot.ok { color: var(--ok); } .dot.bad { color: var(--bad); }
+  .lv { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; flex: none; }
+  main { overflow: auto; padding: 24px 32px 60px; min-width: 0; }
+  .meta { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .badge { border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; font-size: 12px; }
+  .task { font-size: 16.5px; margin: 0 0 16px; max-width: 80ch; }
+  .task code, .note code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  textarea { width: 100%; min-height: 340px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 8px;
+             background: var(--code); color: var(--ink); font: 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 4; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .bar { display: flex; gap: 8px; margin: 12px 0; align-items: center; flex-wrap: wrap; }
+  .bar button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 14px; border-radius: 7px; font: inherit; font-size: 14px; cursor: pointer; }
+  .bar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .bar button:disabled { opacity: .55; cursor: default; }
+  .bar .hint { color: var(--muted); font-size: 12.5px; margin-left: auto; }
+  .result { padding: 10px 14px; border-radius: 8px; margin: 8px 0 16px; white-space: pre-wrap; font-size: 14px; }
+  .result.ok { background: var(--okbg); color: var(--ok); }
+  .result.bad { background: var(--badbg); color: var(--bad); }
+  .result.wait { background: var(--code); color: var(--muted); }
+  .result small { display: block; color: var(--ink); opacity: .8; font-family: ui-monospace, Menlo, monospace; font-size: 12px; margin-top: 4px; }
+  h3 { font-size: 14px; margin: 22px 0 8px; }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow: auto; font: 12.5px/1.5 ui-monospace, Menlo, monospace; margin: 0; }
+  .models { display: flex; flex-direction: column; gap: 8px; }
+  .model { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .model summary { padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .model pre { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+  .pass { color: var(--ok); font-weight: 600; } .fail { color: var(--bad); font-weight: 600; }
+  .note { color: var(--muted); font-size: 13px; max-width: 80ch; }
+  .intro { max-width: 70ch; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; height: auto; } aside { max-height: 40vh; } main { padding: 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Viperfish benchmark quiz</h1>
+  <div class="score" id="score"></div>
+</header>
+<div class="wrap">
+  <aside>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("vfq:" + k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem("vfq:" + k, JSON.stringify(v)); }
+};
+let TASKS = [], SUITES = {}, MODELS = [], suite = store.get("suite", "swift"), current = null;
+let status = store.get("status", {});   // id -> "ok" | "bad"
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const short = t => t.text.replace(/`/g, "").replace(/^(Write|Define|Create|Implement) (a |an )?/i, "").slice(0, 70);
+
+function renderScore() {
+  $("#score").innerHTML = Object.entries(SUITES).map(([k, name]) => {
+    const ts = TASKS.filter(t => t.suite === k), ok = ts.filter(t => status[t.id] === "ok").length;
+    return `<span>${name} <b>${ok}/${ts.length}</b></span>`;
+  }).join("");
+}
+function renderTabs() {
+  $("#tabs").innerHTML = Object.entries(SUITES).map(([k, n]) =>
+    `<button class="${k === suite ? "on" : ""}" data-s="${k}">${n.replace(" (HumanEval)", "")}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { suite = b.dataset.s; store.set("suite", suite); renderTabs(); renderList(); });
+}
+function renderList() {
+  const ts = TASKS.filter(t => t.suite === suite);
+  $("#list").innerHTML = ts.map(t => {
+    const st = status[t.id], dot = st === "ok" ? "✓" : st === "bad" ? "✗" : "·";
+    return `<div class="item ${current && current.id === t.id ? "on" : ""}" data-id="${esc(t.id)}">
+      <span class="dot ${st || ""}">${dot}</span><span class="t">${esc(t.suite === "humaneval" ? t.id.replace("HumanEval/", "Problem ") : short(t))}</span>
+      <span class="lv">${t.level}</span></div>`;
+  }).join("");
+  $("#list").querySelectorAll(".item").forEach(el => el.onclick = () => openTask(el.dataset.id));
+}
+
+const NOTES = {
+  swift: "Your code is compiled together with hidden <code>precondition(...)</code> tests. It passes if it compiles and every test holds.",
+  swiftui: "This one passes if your code compiles as SwiftUI for iOS 17. Nobody looks at the screen, so this is exactly the bar the models had to clear.",
+  humaneval: "Your function is run against hidden test cases. Keep the function name and arguments as they are."
+};
+
+function openTask(id) {
+  current = TASKS.find(t => t.id === id);
+  store.set("last", id);
+  const saved = store.get("code:" + id, null);
+  $("#main").innerHTML = `
+    <div class="meta"><span class="badge">${SUITES[current.suite]}</span>${current.level ? `<span class="badge">${current.level}</span>` : ""}<span>${esc(current.id)}</span></div>
+    <p class="task">${fmt(current.text)}</p>
+    <textarea id="code" spellcheck="false" placeholder="Write your ${current.suite === "humaneval" ? "Python" : "Swift"} here…"></textarea>
+    <div class="bar">
+      <button class="primary" id="check">Check my answer</button>
+      <button id="reveal">Show the answer and how the models did</button>
+      <button id="next">Next →</button>
+      <span class="hint">⌘ Enter checks</span>
+    </div>
+    <div id="result"></div>
+    <p class="note">${NOTES[current.suite]}</p>
+    <div id="revealed"></div>`;
+  const ta = $("#code");
+  ta.value = saved ?? current.start;
+  ta.oninput = () => store.set("code:" + id, ta.value);
+  ta.onkeydown = e => {
+    if (e.key === "Tab") { e.preventDefault(); document.execCommand("insertText", false, "    "); }
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); check(); }
+  };
+  $("#check").onclick = check;
+  $("#reveal").onclick = reveal;
+  $("#next").onclick = () => {
+    const ts = TASKS.filter(t => t.suite === current.suite), i = ts.findIndex(t => t.id === current.id);
+    if (ts[i + 1]) openTask(ts[i + 1].id);
+  };
+  renderList();
+  ta.focus();
+}
+
+async function check() {
+  const code = $("#code").value, btn = $("#check");
+  if (!code.trim()) return;
+  btn.disabled = true;
+  $("#result").innerHTML = `<div class="result wait">Checking… compiling Swift can take a few seconds.</div>`;
+  try {
+    const r = await (await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: current.id, code }) })).json();
+    status[current.id] = r.ok ? "ok" : "bad"; store.set("status", status);
+    $("#result").innerHTML = r.ok
+      ? `<div class="result ok">✓ Passed!</div>`
+      : `<div class="result bad">✗ Not yet.${r.msg ? `<small>${esc(r.msg)}</small>` : ""}</div>`;
+    renderScore(); renderList();
+  } catch (e) {
+    $("#result").innerHTML = `<div class="result bad">Couldn't reach the quiz server. Is <code>python3 quiz.py</code> still running?</div>`;
+  }
+  btn.disabled = false;
+}
+
+async function reveal() {
+  const r = await (await fetch("/api/reveal/" + encodeURIComponent(current.id))).json();
+  let h = "";
+  if (r.tests) h += `<h3>The hidden tests</h3><pre>${esc(r.tests.trim())}</pre>`;
+  if (r.solution) h += `<h3>A correct solution</h3><pre>${esc(r.solution.trim())}</pre>`;
+  if (!r.tests) h += `<p class="note">There's no single right answer here: any SwiftUI view matching the description that compiles counts.</p>`;
+  if (r.models.length) {
+    h += `<h3>How the models did</h3><div class="models">` + r.models.map(m =>
+      `<details class="model"><summary><span class="${m.ok ? "pass" : "fail"}">${m.ok ? "✓ passed" : "✗ failed"}</span> ${esc(m.name)}</summary><pre>${esc(m.answer.trim() || "(no answer)")}</pre></details>`).join("") + `</div>`;
+  }
+  $("#revealed").innerHTML = h;
+}
+
+(async () => {
+  const d = await (await fetch("/api/tasks")).json();
+  TASKS = d.tasks; SUITES = d.suites; MODELS = d.models;
+  renderScore(); renderTabs();
+  const last = store.get("last", null);
+  const first = TASKS.find(t => t.id === last) || TASKS.find(t => t.suite === suite);
+  suite = first.suite; renderTabs(); openTask(first.id);
+})();
+</script>
+</body>
+</html>

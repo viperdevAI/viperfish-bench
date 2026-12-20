@@ -1,0 +1,467 @@
+{
+ "ui56": {
+  "ok": true,
+  "level": "hard",
+  "msg": ""
+ },
+ "ui33": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui58": {
+  "ok": true,
+  "level": "hard",
+  "msg": ""
+ },
+ "ui54": {
+  "ok": false,
+  "level": "hard",
+  "msg": "error: timeout"
+ },
+ "ui15": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui51": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:4:24: error: cannot find type 'Item' in scope\n   |                        `- error: cannot find type 'Item' in scope\nmacro expan"
+ },
+ "ui32": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui25": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui09": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui08": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:2:20: error: cannot find type 'View' in scope\n  |                    `- error: cannot find type 'View' in scope\nmain.swift"
+ },
+ "ui24": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui21": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui38": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:5:26: error: extra trailing closure passed in call\n   |                          `- error: extra trailing closure passed in call"
+ },
+ "ui53": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:65:39: error: unterminated string literal\n   |                                       `- error: unterminated string literal\n/var/"
+ },
+ "ui14": {
+  "ok": false,
+  "level": "easy",
+  "msg": "error: timeout"
+ },
+ "ui17": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:2:30: error: cannot find type 'CGFloat' in scope\n   |                              `- error: cannot find type 'CGFloat' in scope"
+ },
+ "ui16": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui27": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui11": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui29": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:2:6: error: unknown attribute 'State'\n   |      `- error: unknown attribute 'State'\nmain.swift"
+ },
+ "ui37": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:4:6: error: generic parameter 'ObjectType' could not be inferred\n  |      `- error: generic parameter 'ObjectType' could not be "
+ },
+ "ui44": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:2:6: error: unknown attribute 'State'\n   |      `- error: unknown attribute 'State'\nmain.swift"
+ },
+ "ui03": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui18": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:4:24: error: reference to generic type 'Canvas' requires arguments in <...>\n   |                        `- error: reference to g"
+ },
+ "ui42": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui01": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:36:56: error: expected ')' in expression list\n   |                 |                                      `- error: expected ')'"
+ },
+ "ui46": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:8:18: error: value of type 'Text' has no member 'onDragGesture'\n   |                  `- error: value of type 'Text' has no memb"
+ },
+ "ui28": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui41": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui48": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui05": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui49": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:36:56: error: expected ')' in expression list\n   |                 |                                      `- error: expected ')'"
+ },
+ "ui59": {
+  "ok": false,
+  "level": "hard",
+  "msg": "error: timeout"
+ },
+ "ui50": {
+  "ok": true,
+  "level": "hard",
+  "msg": ""
+ },
+ "ui55": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:37:31: error: missing argument label '_immutableCocoaArray:' in call\n   |                               `- error: missing argume"
+ },
+ "ui02": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:7:28: error: 'ImageScale' is not a member type of struct 'SwiftUICore.Image'\n   |                            `- error: 'ImageSca"
+ },
+ "ui40": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui06": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:16:35: error: cannot convert value of type '(Data, URLResponse)' to expected argument type 'Data'\n   |                          "
+ },
+ "ui47": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:2:47: error: cannot find type 'EnvironmentObject' in scope\n  |                                               `- error: cannot fi"
+ },
+ "ui45": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:2:20: error: cannot find type 'View' in scope\n   |                    `- error: cannot find type 'View' in scope\nmain.swift"
+ },
+ "ui34": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui36": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui57": {
+  "ok": false,
+  "level": "hard",
+  "msg": "error: timeout"
+ },
+ "ui10": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui35": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui12": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui52": {
+  "ok": false,
+  "level": "hard",
+  "msg": "SwiftUIMacros/StateMacro.swift:447: Fatal error: Impossible condition: User expression did not type check"
+ },
+ "ui30": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui31": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui43": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:2:20: error: cannot find type 'View' in scope\n  |                    `- error: cannot find type 'View' in scope\nmain.swift"
+ },
+ "ui19": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:13:19: error: call can throw, but it is not marked with 'try' and the error is not handled\n   |                   `- error: call"
+ },
+ "ui23": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:10:20: error: missing argument for parameter #1 in call\n   |                    `- error: missing argument for parameter #1 in c"
+ },
+ "ui22": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:10:20: error: missing argument for parameter #1 in call\n   |                    `- error: missing argument for parameter #1 in c"
+ },
+ "ui26": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui04": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui07": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui39": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:28:22: error: cannot find 'dragGesture' in scope\n   |                      `- error: cannot find 'dragGesture' in scope\n/var/fol"
+ },
+ "ui13": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui20": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:6:30: error: value of optional type 'UIImage?' must be unwrapped to a value of type 'UIImage'\n   |                              "
+ },
+ "ui60": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:4:52: error: cannot find type 'DynamicTheme' in scope\n   |                                                    `- error: cannot f"
+ },
+ "sw28": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw40": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:3:1: error: missing return in global function expected to return 'Int'\n  | `- error: missing return in global fu"
+ },
+ "sw32": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw10": {
+  "ok": false,
+  "level": "easy",
+  "msg": "RUNFAIL Swift/arm64e-apple-macos.swiftinterface:45482: Fatal error: Division by zero in remainder operation\n"
+ },
+ "sw08": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:10:22: error: cannot use mutating member on immutable value: 'self' is immutable\n   |                      `- er"
+ },
+ "sw26": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:5:29: error: 'subscript(_:)' is unavailable: cannot subscript String with an integer range, use a String.Index r"
+ },
+ "sw24": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw25": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:17:13: error: cannot assign through subscript: 'visiting' is a 'let' constant\n   |             `- error: cannot "
+ },
+ "sw36": {
+  "ok": true,
+  "level": "hard",
+  "msg": "PASS "
+ },
+ "sw06": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw27": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:6:17: error: missing argument for parameter 'isWord' in call\n   |                 `- error: missing argument for"
+ },
+ "sw12": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw04": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:7:22: error: cannot use mutating member on immutable value: 'self' is immutable\n   |                      `- err"
+ },
+ "sw31": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw23": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:6:8: error: type 'AdjacencyListGraph' does not conform to protocol 'Graph'\n   |        |- error: type 'Adjacency"
+ },
+ "sw17": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:31:31: error: extraneous argument label 'capacity:' in call\n   |                               `- error: extrane"
+ },
+ "sw30": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw11": {
+  "ok": false,
+  "level": "easy",
+  "msg": "RUNFAIL t/main.swift:16: Precondition failed\n"
+ },
+ "sw34": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:13:17: error: 'let' pattern cannot appear nested in an already immutable context\n   |                 `- error: "
+ },
+ "sw01": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:21:15: error: left side of mutating operator isn't mutable: 'n' is a 'let' constant\n   |               `- error:"
+ },
+ "sw22": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:2:16: error: cannot find 'Heap' in scope\n   |                `- error: cannot find 'Heap' in scope"
+ },
+ "sw03": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw21": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:7:24: error: left side of mutating operator isn't mutable: 'multiplier' is a 'let' constant\n   |                "
+ },
+ "sw39": {
+  "ok": true,
+  "level": "hard",
+  "msg": "PASS "
+ },
+ "sw29": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw38": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:105:1: error: expected '}' at end of brace statement\n    | `- error: expected '}' at end of brace statement\n/pri"
+ },
+ "sw05": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw37": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:2:15: error: value of type 'String' has no member 'replacingOccurrences'\n   |               `- error: value of t"
+ },
+ "sw02": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:3:17: error: initializer 'init(_:)' requires the types 'ReversedCollection<String.UnicodeScalarView>.Element' (a"
+ },
+ "sw19": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw33": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:2:48: error: expected ',' separator\n   |                                                `- error: expected ',' s"
+ },
+ "sw15": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw13": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:4:25: error: value of type 'String' has no member 'commonPrefix'\n   |                         `- error: value of"
+ }
+}

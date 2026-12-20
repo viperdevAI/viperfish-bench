@@ -1,0 +1,467 @@
+{
+ "ui56": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:14:41: error: extra arguments at positions #1, #2 in call\n   |                                         `- error: extra arguments"
+ },
+ "ui33": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:9:13: error: initializer 'init(_:rowContent:)' requires that 'String' conform to 'Identifiable'\n   |             `- error: initi"
+ },
+ "ui58": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:12:20: error: contextual type for closure argument list expects 2 arguments, which cannot be implicitly ignored\n   |            "
+ },
+ "ui54": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:18:95: error: extra argument 'dismissalPolicy' in call\n   |                                                                     "
+ },
+ "ui15": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:15:19: error: incorrect argument label in call (have '_:isOn:_:', expected '_:sources:isOn:')\n   |                   `- error: i"
+ },
+ "ui51": {
+  "ok": true,
+  "level": "hard",
+  "msg": ""
+ },
+ "ui32": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:4:31: error: cannot find type 'Row' in scope\n   |                               `- error: cannot find type 'Row' in scope\nmacro "
+ },
+ "ui25": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui09": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui08": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui24": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:17:79: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting"
+ },
+ "ui21": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:20:35: error: cannot find 'Line' in scope\n   |                                   `- error: cannot find 'Line' in scope"
+ },
+ "ui38": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui53": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:38:32: error: missing argument for parameter #1 in call\n   |                                `- error: missing argument for param"
+ },
+ "ui14": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui17": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:14:10: error: value of type 'some View' has no member 'onScroll'\n   |          `- error: value of type 'some View' has no member"
+ },
+ "ui16": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui27": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:9:13: error: initializer 'init(_:rowContent:)' requires that 'String' conform to 'Identifiable'\n   |             `- error: initi"
+ },
+ "ui11": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui29": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:17:26: error: initializer 'init(alignment:spacing:content:)' requires that 'Alert' conform to 'View'\n   |                       "
+ },
+ "ui37": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:4:6: error: generic parameter 'ObjectType' could not be inferred\n   |      `- error: generic parameter 'ObjectType' could not be"
+ },
+ "ui44": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:15:37: error: extra trailing closures at positions #3, #4, #5 in call\n   |                                     `- error: extra t"
+ },
+ "ui03": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:137:36: error: expected expression in list of expressions\n    |                                    `- error: expected expression"
+ },
+ "ui18": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:10:24: error: value of type 'Canvas' has no member 'clear'\n   |                        `- error: value of type 'Canvas' has no m"
+ },
+ "ui42": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui01": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:4:6: error: generic parameter 'Value' could not be inferred\n   |      `- error: generic parameter 'Value' could not be inferred\n"
+ },
+ "ui46": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:16:36: error: extra arguments at positions #1, #2 in call\n   |                                    `- error: extra arguments at p"
+ },
+ "ui28": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:19:41: error: 'Column' is not a member type of struct 'main.DynamicTabView'\n   |                                         `- erro"
+ },
+ "ui41": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:21:70: error: type 'Locale?' has no member 'medium'\n   |                                                                      `-"
+ },
+ "ui48": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:18:27: error: type 'Color' has no member 'systemBackground'\n   |                           `- error: type 'Color' has no member "
+ },
+ "ui05": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui49": {
+  "ok": false,
+  "level": "hard",
+  "msg": "error: timeout"
+ },
+ "ui59": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:4:52: error: cannot find type 'DeepLink' in scope\n   |                                                    `- error: cannot find "
+ },
+ "ui50": {
+  "ok": true,
+  "level": "hard",
+  "msg": ""
+ },
+ "ui55": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:14:17: error: initializer 'init(_:rowContent:)' requires that 'String' conform to 'Identifiable'\n   |                 `- error: "
+ },
+ "ui02": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:9:37: error: argument passed to call that takes no arguments\n   |                                     `- error: argument passed "
+ },
+ "ui40": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui06": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:19:42: error: value of optional type 'Data?' must be unwrapped to a value of type 'Data'\n   |                                   "
+ },
+ "ui47": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:4:6: error: generic parameter 'ObjectType' could not be inferred\n   |      `- error: generic parameter 'ObjectType' could not be"
+ },
+ "ui45": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui34": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:17:120: error: extra trailing closure passed in call\n   |                                                                       "
+ },
+ "ui36": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:6:102: error: expected ',' separator\n   |                                                                                       "
+ },
+ "ui57": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:146:26: error: expected '}' at end of closure\n    |                          `- error: expected '}' at end of closure\n/var/folde"
+ },
+ "ui10": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:19:17: error: cannot find 'Sheet' in scope\n   |                 `- error: cannot find 'Sheet' in scope"
+ },
+ "ui35": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:9:74: error: extra argument 'controlPoint' in call\n   |                                                                         "
+ },
+ "ui12": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui52": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:9:22: error: contextual closure type '(inout GraphicsContext, CGSize) -> Void' expects 2 arguments, but 1 was used in closure bo"
+ },
+ "ui30": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:12:34: error: cannot call value of non-function type 'RoundedBorderTextFieldStyle'\n   |                                  `- erro"
+ },
+ "ui31": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:23:24: error: cannot find 'Parameters' in scope\n   |                        `- error: cannot find 'Parameters' in scope\n/var/fol"
+ },
+ "ui43": {
+  "ok": true,
+  "level": "medium",
+  "msg": ""
+ },
+ "ui19": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:17:19: error: call can throw, but it is not marked with 'try' and the error is not handled\n   |                   `- error: call"
+ },
+ "ui23": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:11:34: error: cannot call value of non-function type 'RoundedBorderTextFieldStyle'\n   |                                  `- erro"
+ },
+ "ui22": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:9:45: error: missing argument for parameter 'formatter' in call\n   |                                             `- error: missi"
+ },
+ "ui26": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:23:24: error: cannot find 'Parameters' in scope\n   |                        `- error: cannot find 'Parameters' in scope\n/var/fol"
+ },
+ "ui04": {
+  "ok": true,
+  "level": "easy",
+  "msg": ""
+ },
+ "ui07": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:11:18: error: value of type 'some View' has no member 'onScroll'\n   |                  `- error: value of type 'some View' has n"
+ },
+ "ui39": {
+  "ok": false,
+  "level": "medium",
+  "msg": "main.swift:6:17: error: extra argument 'onDrag' in call\n   |                 `- error: extra argument 'onDrag' in call\nmain.swift"
+ },
+ "ui13": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:10:40: error: missing argument for parameter #1 in call\n   |                                        `- error: missing argument f"
+ },
+ "ui20": {
+  "ok": false,
+  "level": "easy",
+  "msg": "main.swift:14:38: error: value of optional type 'UIImage?' must be unwrapped to a value of type 'UIImage'\n   |                             "
+ },
+ "ui60": {
+  "ok": false,
+  "level": "hard",
+  "msg": "main.swift:4:18: error: cannot convert value of type 'KeyPath<Root, Value>' to expected argument type 'Value.Type'\n   |                  `-"
+ },
+ "sw28": {
+  "ok": false,
+  "level": "medium",
+  "msg": "RUNFAIL t/main.swift:21: Precondition failed\n"
+ },
+ "sw40": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:4:16: error: single-quoted string literal found, use '\"'\n   |                `- error: single-quoted string lite"
+ },
+ "sw32": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw10": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:4:9: error: cannot assign to value: 'b' is a 'let' constant\n   |         `- error: cannot assign to value: 'b' i"
+ },
+ "sw08": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:9:25: error: cannot use mutating member on immutable value: 'self' is immutable\n   |                         `- "
+ },
+ "sw26": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:5:29: error: 'subscript(_:)' is unavailable: cannot subscript String with an integer range, use a String.Index r"
+ },
+ "sw24": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw25": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw36": {
+  "ok": true,
+  "level": "hard",
+  "msg": "PASS "
+ },
+ "sw06": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw27": {
+  "ok": false,
+  "level": "medium",
+  "msg": "RUNFAIL t/main.swift:46: Precondition failed\n"
+ },
+ "sw12": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw04": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:9:25: error: cannot use mutating member on immutable value: 'self' is immutable\n   |                         `- "
+ },
+ "sw31": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw23": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:35:7: error: value of type 'AdjacencyListGraph' has no member 'addEdge'\n   |       `- error: value of type 'Adja"
+ },
+ "sw17": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:12:38: error: argument passed to call that takes no arguments\n   |                                      `- error"
+ },
+ "sw30": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw11": {
+  "ok": false,
+  "level": "easy",
+  "msg": "RUNFAIL t/main.swift:21: Precondition failed\n"
+ },
+ "sw34": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:2:11: error: initializer for conditional binding must have Optional type, not 'String'\n   |           `- error: "
+ },
+ "sw01": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:12:15: error: left side of mutating operator isn't mutable: 'n' is a 'let' constant\n   |               `- error:"
+ },
+ "sw22": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:26:18: error: cannot use mutating member on immutable value: 'nums' is a 'let' constant\n   |                  `-"
+ },
+ "sw03": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw21": {
+  "ok": false,
+  "level": "medium",
+  "msg": "COMPILE main.swift:8:45: error: value of type 'String' has no member 'repeating'\n   |                                             `"
+ },
+ "sw39": {
+  "ok": true,
+  "level": "hard",
+  "msg": "PASS "
+ },
+ "sw29": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw38": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:30:47: error: expected ',' separator\n   |                                               `- error: expected ',' s"
+ },
+ "sw05": {
+  "ok": false,
+  "level": "easy",
+  "msg": "RUNFAIL t/main.swift:5: Precondition failed\n"
+ },
+ "sw37": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:12:51: error: single-quoted string literal found, use '\"'\n   |                                                  "
+ },
+ "sw02": {
+  "ok": true,
+  "level": "easy",
+  "msg": "PASS "
+ },
+ "sw19": {
+  "ok": true,
+  "level": "medium",
+  "msg": "PASS "
+ },
+ "sw33": {
+  "ok": false,
+  "level": "hard",
+  "msg": "COMPILE main.swift:134:1: error: expected expression in list of expressions\n    | `- error: expected expression in list of expressi"
+ },
+ "sw15": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:9:34: error: cannot assign through subscript: 'last' is a get-only property\n   |                                "
+ },
+ "sw13": {
+  "ok": false,
+  "level": "easy",
+  "msg": "COMPILE main.swift:7:29: error: no 'dropLast' candidates produce the expected contextual result type 'String'\n   |                 "
+ }
+}
