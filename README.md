@@ -29,7 +29,7 @@ The scorer takes the first ```` ```swift ```` / ```` ```python ```` block of eac
 | Qwen3.5-4B (base, MLX 4-bit) | *running* | *running* | *running* |
 | **Viperfish Twilight** | *running* | *running* | *running* |
 
-Sunlight roughly doubles the SwiftUI score of its base model. It's about the same on plain Swift and clearly worse on Python. Every answer and per-task result is in `results/`.
+More of Sunlight's SwiftUI answers compile than its base model's. It's about the same on plain Swift and clearly worse on Python. Every answer and per-task result is in `results/`.
 
 ## Take the quiz yourself
 
